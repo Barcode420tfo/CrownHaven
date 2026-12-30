@@ -81,6 +81,7 @@ export function page(content: string) {
   <meta name="description" content="Crown Haven Apartment offers furnished rooms in Shomolu, Lagos, for quiet stays at ₦50,000 per room per night. Request availability by WhatsApp.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#191815">
+  <link rel="icon" type="image/png" href="/pictures/crown-haven-logo.png">
   <link rel="canonical" href="/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Crown Haven Apartment">

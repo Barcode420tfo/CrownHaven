@@ -23,10 +23,10 @@ if (form) {
 
 const navigation = document.querySelector('.navigation')
 const announcement = document.querySelector('.announcement')
-if (navigation && announcement && document.querySelector('.hero')) {
-  new IntersectionObserver(([entry]) => {
-    navigation.classList.toggle('scrolled', !entry.isIntersecting)
-  }).observe(announcement)
+if (navigation && document.querySelector('.hero')) {
+  const updateNavigation = () => navigation.classList.toggle('scrolled', window.scrollY > 24)
+  updateNavigation()
+  window.addEventListener('scroll', updateNavigation, { passive: true })
 }
 
 const menu = document.querySelector<HTMLDialogElement>('#site-menu')!
