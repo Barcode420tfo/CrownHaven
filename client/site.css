@@ -186,7 +186,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .gallery-controls output { padding: 8px; }
 @keyframes dialog-enter { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @media (hover: hover) and (pointer: fine) { .room-cover:hover img { transform: scale(1.08); } }
-@media (max-width: 767px) { .hero h1 { font-size: 34px; } .wordmark { font-size: 13px; letter-spacing: .08em; } .navigation { gap: 8px; } .nav-actions { gap: 10px; } }
+@media (max-width: 767px) { .hero { min-height: 100svh; aspect-ratio: auto; padding: 0 20px 34px; align-items: end; } .hero-copy { position: relative; z-index: 1; max-width: 90%; } .hero h1 { font-size: 34px; } .wordmark { font-size: 13px; letter-spacing: .08em; } .navigation { gap: 8px; } .nav-actions { gap: 10px; } }
 @media (max-width: 359px) { .room-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
