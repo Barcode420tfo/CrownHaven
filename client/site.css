@@ -41,9 +41,9 @@ body:has(.hero) .navigation {
   z-index: 2;
   margin-bottom: -72px;
   color: white;
-  background: linear-gradient(#15131088, transparent);
+  background: linear-gradient(#151310aa, transparent);
 }
-body:has(.hero) .navigation.scrolled { background: white; color: #222; }
+body:has(.hero) .navigation.scrolled { background: rgba(255, 255, 255, .98); color: #222; }
 
 .hero {
   position: relative;
