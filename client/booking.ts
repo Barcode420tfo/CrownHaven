@@ -5,12 +5,13 @@ const form = document.querySelector<HTMLFormElement>('.booking form')
 if (form) {
   const arrival = form.elements.namedItem("arrival") as HTMLInputElement
   const departure = form.elements.namedItem("departure") as HTMLInputElement
-  const estimate = document.querySelector<HTMLElement>('#estimate')!
+  const estimate = document.querySelector<HTMLElement>('#estimate')
   const formatMoney = new Intl.NumberFormat('en-NG', { maximumFractionDigits: 0 })
   const updateEstimate = () => {
     const nights = (departure.valueAsNumber - arrival.valueAsNumber) / 86_400_000
     const nextDate = new Date(arrival.valueAsNumber + 86_400_000)
     departure.min = arrival.value ? nextDate.toISOString().slice(0, 10) : arrival.min
+    if (!estimate) return
     estimate.textContent = nights > 0
       ? nights + (nights === 1 ? ' night' : ' nights') + ' × ₦50,000 = ₦' +
         formatMoney.format(nights * 50_000) + '. Refundable caution fee quoted separately.'
