@@ -1,14 +1,17 @@
 import './site.css'
 
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
-if (location.hash) history.replaceState(null, '', location.pathname + location.search)
-window.scrollTo(0, 0)
+const navigationEntry = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+if (navigationEntry?.type === 'reload' && document.querySelector('.hero')) {
+  history.scrollRestoration = 'manual'
+  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search)
+  window.addEventListener('pageshow', () => window.scrollTo(0, 0), { once: true })
+}
 
 const form = document.querySelector<HTMLFormElement>('.booking form')
 
-if (form) {
-  const arrival = form.elements.namedItem("arrival") as HTMLInputElement
-  const departure = form.elements.namedItem("departure") as HTMLInputElement
+const arrival = form?.querySelector<HTMLInputElement>('[name="arrival"]')
+const departure = form?.querySelector<HTMLInputElement>('[name="departure"]')
+if (arrival && departure) {
   const estimate = document.querySelector<HTMLElement>('#estimate')
   const formatMoney = new Intl.NumberFormat('en-NG', { maximumFractionDigits: 0 })
   const updateEstimate = () => {
@@ -27,7 +30,6 @@ if (form) {
 }
 
 const navigation = document.querySelector('.navigation')
-const announcement = document.querySelector('.announcement')
 if (navigation && document.querySelector('.hero')) {
   const updateNavigation = () => navigation.classList.toggle('scrolled', window.scrollY > 24)
   updateNavigation()
