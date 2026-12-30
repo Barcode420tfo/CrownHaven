@@ -4,7 +4,7 @@ export default defineConfig({
   publicDir: false,
   build: {
     rollupOptions: {
-      input: 'client/booking.ts',
+    input: ['index.html', 'client/booking.ts'],
       output: { entryFileNames: 'booking.js', assetFileNames: asset => asset.names.some(name => name.endsWith('.css')) ? 'site.css' : '[name][extname]' },
     },
   },

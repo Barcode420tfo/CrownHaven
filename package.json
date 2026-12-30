@@ -10,7 +10,7 @@
     "start": "node --env-file-if-exists=.env server.ts",
     "test": "node --test",
     "dev": "node --watch --env-file-if-exists=.env server.ts --dev",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && cp -R pictures dist/pictures",
     "prestart": "npm run build",
     "pretest": "npm run build"
   },
