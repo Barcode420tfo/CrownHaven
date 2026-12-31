@@ -218,7 +218,7 @@ export function propertyServices() {
 }
 
 export function tourSection() {
-  return `<div class="apartment-intro"><h2>OUR APARTMENT</h2></div>
+  return `<div class="apartment-intro"><h2>EXPLORE OUR APARTMENT</h2></div>
   <section id="tour" class="tour" aria-labelledby="tour-heading">
     <img class="tour-poster" src="/pictures/DSC_3653.jpg" alt="" loading="lazy">
     <div class="tour-content"><p>TAKE A TOUR</p><h2 id="tour-heading">Take a look inside</h2>
