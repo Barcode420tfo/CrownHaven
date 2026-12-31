@@ -101,7 +101,8 @@ function saveBooking(input: ReturnType<typeof getBookingInput>["input"]) {
 }
 
 function send(response: ServerResponse, status: number, body: string | Buffer, type = 'text/html; charset=utf-8') {
-  const cacheControl = type.startsWith('text/html') ? 'no-store' : 'public, max-age=86400, stale-while-revalidate=604800'
+  const cacheControl = type.startsWith('text/html') || type.startsWith('text/css') || type.startsWith('text/javascript')
+    ? 'no-store' : 'public, max-age=86400, stale-while-revalidate=604800'
   response.writeHead(status, {
     'Content-Type': type,
     'Cache-Control': cacheControl,

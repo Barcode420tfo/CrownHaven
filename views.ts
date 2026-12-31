@@ -95,7 +95,7 @@ export function page(content: string) {
   <meta name="twitter:image" content="/pictures/Kitchen3.avif">
   <title>Crown Haven Apartment | Shomolu, Lagos</title>
   <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'LodgingBusiness', name: 'Crown Haven Apartment', description: 'Furnished apartment rooms for quiet stays in Shomolu, Lagos.', telephone: '+2349061502639', priceRange: '₦50,000 per room per night', address: { '@type': 'PostalAddress', streetAddress: '39 Durosimi Street', addressLocality: 'Shomolu', addressRegion: 'Lagos', addressCountry: 'NG' }, image: ['/pictures/Kitchen3.avif', '/pictures/DSC_3653.jpg', '/pictures/DSC_3669.jpg'], makesOffer: { '@type': 'Offer', price: '50000', priceCurrency: 'NGN', description: 'Furnished room per night' } })}</script>
-  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/site.css?v=2">
   <script type="module" src="/booking.js" defer></script>
 </head>
 <body>
@@ -218,7 +218,7 @@ export function propertyServices() {
 }
 
 export function tourSection() {
-  return `<div class="apartment-intro"><h2>EXPLORE OUR APARTMENT</h2></div>
+  return `<div class="section-intro apartment-intro"><h2>EXPLORE OUR APARTMENT</h2></div>
   <section id="tour" class="tour" aria-labelledby="tour-heading">
     <img class="tour-poster" src="/pictures/DSC_3653.jpg" alt="" loading="lazy">
     <div class="tour-content"><p>TAKE A TOUR</p><h2 id="tour-heading">Take a look inside</h2>

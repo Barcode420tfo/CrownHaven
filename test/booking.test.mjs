@@ -37,11 +37,15 @@ test('saves one request on simultaneous retries and prepares both WhatsApp messa
   const submit = () => fetch(url + '/requests', { method: 'POST', body: form })
   const home = await fetch(url)
   assert.equal(home.status, 200)
-  assert.match(await home.text(), /Request a stay/)
+  const homeHtml = await home.text()
+  assert.match(homeHtml, /Request a stay/)
+  assert.match(homeHtml, /class="section-intro apartment-intro"><h2>EXPLORE OUR APARTMENT<\/h2>/)
+  assert.match(homeHtml, /\/site\.css\?v=2/)
   for (const [asset, type] of [['/booking.js', 'text/javascript'], ['/site.css', 'text/css']]) {
     const response = await fetch(url + asset)
     assert.equal(response.status, 200)
     assert.ok(response.headers.get('content-type').startsWith(type))
+    assert.equal(response.headers.get('cache-control'), 'no-store')
     assert.ok((await response.text()).length > 0)
   }
   form.delete('contact')
