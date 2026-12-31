@@ -8,6 +8,19 @@ if (navigationEntry?.type === 'reload' && document.querySelector('.hero')) {
 }
 
 const form = document.querySelector<HTMLFormElement>('.booking form')
+if (form?.id === 'booking-form') {
+  const backend = import.meta.env.VITE_BOOKING_API_URL?.trim().replace(/\/+$/, '')
+  const note = document.querySelector<HTMLElement>('#booking-note')
+  const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')
+  if (backend && /^https:\/\/[^/?#]+$/.test(backend)) {
+    form.action = backend + '/requests'
+    form.querySelector<HTMLInputElement>('[name="key"]')!.value = crypto.randomUUID()
+    if (submit) { submit.disabled = false; submit.textContent = 'Continue to WhatsApp' }
+  } else {
+    if (note) note.textContent = 'Online booking is being connected. Please contact Crown Haven on 09061502639 for now.'
+    if (submit) { submit.disabled = true; submit.textContent = 'Online booking coming soon' }
+  }
+}
 
 const arrival = form?.querySelector<HTMLInputElement>('[name="arrival"]')
 const departure = form?.querySelector<HTMLInputElement>('[name="departure"]')
@@ -31,7 +44,7 @@ if (arrival && departure) {
 
 const navigation = document.querySelector('.navigation')
 if (navigation && document.querySelector('.hero')) {
-  const updateNavigation = () => navigation.classList.toggle('scrolled', window.scrollY > 24)
+  const updateNavigation = () => navigation.classList.toggle('scrolled', window.scrollY > 0)
   updateNavigation()
   window.addEventListener('scroll', updateNavigation, { passive: true })
 }

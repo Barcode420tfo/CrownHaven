@@ -1,28 +1,48 @@
 # Crown Haven Apartment
 
-Phase-one booking request app built with Node.js 24, TypeScript, Vite, server-rendered HTML, CSS and SQLite. The public form accepts date enquiries and shows the room subtotal. It saves the request and both WhatsApp notification jobs together. Staff can look up the booking ID, get the guest's callback number and review the notification states.
+Node.js 24, TypeScript, Vite and SQLite booking site. Vercel hosts the public front end; a Render web service saves requests and displays the WhatsApp send step. No payment verification is included.
 
-## Local preview
+## Booking flow
 
-Run `npm install` once, then `npm run dev` for a watching development server. Vite rebuilds the browser assets on edits. Refresh the page to see changes. Run `npm start` for a type-checked production build and server and open http://127.0.0.1:3000. Run `npm test` for the synthetic booking and WhatsApp queue check. The preview starts with an empty room inventory and accepts date enquiries for staff to handle. After the owner approves rooms, add entries with `id`, `name` and `capacity` to `rooms.json`.
+1. The Vercel form submits guest details to Render. Render saves a booking ID in SQLite.
+2. The guest must tap **Send booking to Crown Haven on WhatsApp**, then press **Send** in WhatsApp. Opening the chat alone does not deliver the request.
+3. The message goes to **09061502639** (`2349061502639` internationally). Crown Haven calls to confirm availability. The stay is pending until that call.
+4. Optional Meta Cloud API settings also send staff and guest template notifications. These are separate from the guest's manual WhatsApp step.
 
-Copy `.env.example` to `.env` to configure local credentials. Set `STAFF_USERNAME` and `STAFF_PASSWORD` to enable the local inbox at `/staff`. SQLite stores guest contact details, so keep the database on private storage. The local staff sign-in and database configuration require production access controls and protected storage before public deployment.
+The manual WhatsApp flow needs no Meta token or template. The guest needs WhatsApp and the apartment number must be active on WhatsApp.
 
-## WhatsApp setup
+## Render setup
 
-Set the Graph API version, WhatsApp Business sender phone-number ID, access token, staff destination and approved template names in `.env`. Use an authorised sender that can send to the staff destination. The current test destination is +234 703 614 0367.
+1. Create a **Web Service** from this GitHub repository. Select **Node**. Set build command to `npm ci` and start command to `npm start`. The `prestart` script builds the TypeScript/Vite assets. Use Node 24 or newer, as required by `package.json`.
+2. Add a **persistent disk** mounted at `/var/data`. Set `BOOKING_DB=/var/data/bookings.sqlite`. Keep this SQLite service at one instance. Without the disk, bookings and queued notifications can be lost on restart or redeploy.
+3. Add each value from [`.env.render.example`](.env.render.example) in Render **Environment**. Render supplies `PORT`; do not set it. `HOST=0.0.0.0` allows Render to reach the service.
+4. Set `PUBLIC_SITE_ORIGIN` to the exact Vercel origin, including `https://` and without a trailing slash. The current URL is `https://crownhaven-virid.vercel.app`. Cross-site form posts from other origins stay blocked.
+5. Set a unique `STAFF_USERNAME` and long `STAFF_PASSWORD` for `/staff`. Keep these private. The SQLite database contains guest contact details, so restrict staff access and keep protected backups.
+6. Deploy and open the Render service URL. Keep that URL for the Vercel setting below.
 
-Use positional body parameters in both templates.
+## Connect Vercel
 
-- Staff template with four parameters for booking ID, check-in, check-out and guest count. Suggested text follows. “New Crown Haven request {{1}}. Check-in {{2}}, check-out {{3}}, guests {{4}}. Open the reservations inbox for the guest’s callback number.”
-- Guest template with one booking ID parameter. “Thanks for your Crown Haven request. Your booking ID is {{1}}. Our team will call you to confirm availability.”
+In Vercel **Project Settings → Environment Variables**, add `VITE_BOOKING_API_URL` with the Render base URL, for example `https://crown-haven-booking.onrender.com`. This URL is public, not a secret. Select Production (and Preview if needed), then **redeploy** Vercel because Vite embeds the URL at build time. Never put the Meta token in a `VITE_` variable.
 
-While WhatsApp is unconfigured, requests are saved and both notifications stay queued. A successful API response records provider acceptance. Confirm actual delivery using authorised test recipients before launch. The worker retries rate limits. For an ambiguous send outcome, staff can check the conversation with the booking ID before sending a duplicate. Use only synthetic guest numbers in local testing and a fresh database for production.
+Without `VITE_BOOKING_API_URL`, the Vercel form is disabled and shows a contact message. The static Vercel page cannot save a booking by itself. Render must also be deployed before testing the full flow.
 
-## Room galleries
+## Optional automatic WhatsApp notifications via Meta
 
-Place approved media in pictures. Room records in rooms.json accept id, slug, name, capacity, description, amenities, published, and an ordered media array. Media entries accept id, type (image or video), url (/pictures/filename.avif), alt, caption, poster, captions (VTT), and published. The first published image is the cover. Restart after inventory changes. A hero.avif, hero.webp or hero.jpg overrides the kitchen fallback.
+The guest's manual send step is enough to deliver the request. For automatic server notifications to staff and the guest:
 
-Two additive SQLite tables, visitor_comments and visitor_reactions, are created automatically. Staff-authenticated GET /engagement/moderation lists comments. POST to that endpoint with JSON id and status (approved, rejected, hidden, pending) moderates them.
+1. In Meta for Developers / WhatsApp Manager, create or connect the business portfolio, app, WhatsApp Business Account and an approved sending phone number. Copy its numeric **Phone Number ID**, which differs from the visible number.
+2. Create a system user with access to the WhatsApp business assets and a long-lived token with WhatsApp messaging permission. Put that token only in Render's secret `WHATSAPP_ACCESS_TOKEN` environment variable. Do not use a temporary test token for lasting deployment.
+3. Create and get approval for two templates in the same language. Their **body** variables must appear in exactly this order:
+   - Staff: `New Crown Haven request {{1}}. Check-in {{2}}, check-out {{3}}, guests {{4}}. Open the reservations inbox for the guest's callback number.`
+   - Guest: `Thanks for your Crown Haven request. Your booking ID is {{1}}. Our team will call you to confirm availability.`
+4. Set `WHATSAPP_GRAPH_VERSION`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_STAFF_TEMPLATE`, `WHATSAPP_GUEST_TEMPLATE`, and the matching `WHATSAPP_TEMPLATE_LANGUAGE` in Render. Keep `WHATSAPP_STAFF_NUMBER=2349061502639`, with digits only and no leading Nigerian `0`.
+5. The sender and staff destination must be able to message each other. If **09061502639** is also the Cloud API sender, verify whether it can receive its own outbound staff notification; use a separate staff WhatsApp number if needed. Complete any production messaging requirements shown in the Meta dashboard.
+6. Redeploy Render. Send a test booking with your own opted-in guest number, then press **Send** in WhatsApp. Verify the manual message on the apartment phone, the optional guest template on the guest phone, and `/staff` for the booking ID and notification states. Meta test senders may require recipients in a test allowlist.
 
-Pending phase-two work includes the media upload/editor UI, moderation UI, apartment tour, analytics consent integration, room Open Graph tags, thumbnails, booking overlay, and browser/device verification. Approved room inventory and media are required to populate the galleries.
+The worker starts only when the Graph version, Phone Number ID, token, staff number, and **both** template names are set. Otherwise jobs remain queued. `Accepted by WhatsApp` means Meta accepted the API request; it does not prove handset delivery. There is currently no delivery-status webhook.
+
+## Local development
+
+Run `npm install`, copy `.env.example` to `.env`, then run `npm run dev`. Use `BOOKING_DB=./data/bookings.sqlite` locally. Run `npm test` for the booking and queue checks. Do not commit `.env`, Render secrets or the database.
+
+Room records in `rooms.json` may define `id`, `slug`, `name`, `capacity`, `description`, `amenities`, `published` and ordered media. The currently empty inventory allows a general stay request.

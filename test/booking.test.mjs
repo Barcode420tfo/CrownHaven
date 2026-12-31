@@ -14,7 +14,8 @@ test('saves one request on simultaneous retries and prepares both WhatsApp messa
   const databasePath = join(directory, 'bookings.sqlite')
   const child = execFile(process.execPath, ['server.ts'], {
     env: { ...process.env, PORT: '0', HOST: '127.0.0.1', BOOKING_DB: databasePath,
-      STAFF_USERNAME: 'test', STAFF_PASSWORD: 'test-password', WHATSAPP_ACCESS_TOKEN: '' },
+      STAFF_USERNAME: 'test', STAFF_PASSWORD: 'test-password', WHATSAPP_ACCESS_TOKEN: '',
+      PUBLIC_SITE_ORIGIN: 'https://crownhaven-virid.vercel.app' },
   })
   t.after(async () => {
     child.kill()
@@ -46,6 +47,12 @@ test('saves one request on simultaneous retries and prepares both WhatsApp messa
   form.delete('contact')
   assert.equal((await submit()).status, 422)
   form.set('contact', 'yes')
+
+  const crossSiteHeaders = { 'Sec-Fetch-Site': 'cross-site', Origin: 'https://unrelated.example' }
+  assert.equal((await fetch(url + '/requests', { method: 'POST', headers: crossSiteHeaders, body: form })).status, 403)
+  assert.equal((await fetch(url + '/requests', { method: 'POST', headers: {
+    ...crossSiteHeaders, Origin: 'https://crownhaven-virid.vercel.app',
+  }, body: form })).status, 200)
 
   const replies = await Promise.all([submit(), submit()])
   assert.deepEqual(replies.map(reply => reply.status), [200, 200])

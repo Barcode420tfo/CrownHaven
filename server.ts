@@ -70,6 +70,7 @@ if (process.argv.includes('--dev')) {
 }
 const handleEngagement = engagement(database)
 const worker = createWhatsAppWorker(database, process.env)
+const staffWhatsApp = process.env.WHATSAPP_STAFF_NUMBER || '2349061502639'
 
 function saveBooking(input: ReturnType<typeof getBookingInput>["input"]) {
   database.exec('BEGIN IMMEDIATE')
@@ -198,7 +199,13 @@ const server = createServer(async (request, response) => {
       return send(response, 200, renderStaff(bookings, worker.enabled))
     }
     if (request.method !== 'POST' || path !== '/requests') return send(response, 404, 'Page not found.')
-    if (request.headers['sec-fetch-site'] === 'cross-site') return send(response, 403, 'Open the booking page to submit a request.')
+    const allowedSite = process.env.PUBLIC_SITE_ORIGIN?.replace(/\/+$/, '')
+    const submittedFromSite = Boolean(allowedSite && request.headers.origin === allowedSite)
+    if (request.headers['sec-fetch-site'] === 'cross-site' && !submittedFromSite) return send(response, 403, 'Open the booking page to submit a request.')
+    if (request.headers.origin && request.headers.origin !== `https://${request.headers.host}` &&
+        request.headers.origin !== `http://${request.headers.host}` && !submittedFromSite) {
+      return send(response, 403, 'Open the booking page to submit a request.')
+    }
     if (request.headers['content-type']?.split(';')[0] !== 'application/x-www-form-urlencoded') {
       return send(response, 415, 'Use the booking form to submit a request.')
     }
@@ -213,7 +220,7 @@ const server = createServer(async (request, response) => {
       ])))
     }
     const whatsappMessage = `Hello Crown Haven, please check booking request ${booking.reference} for ${input.arrival} to ${input.departure}. Please call me to confirm availability.`
-    const whatsappLink = `https://wa.me/2349061502639?text=${encodeURIComponent(whatsappMessage)}`
+    const whatsappLink = `https://wa.me/${staffWhatsApp}?text=${encodeURIComponent(whatsappMessage)}`
     send(response, 200, page(`
       <section class="receipt" aria-labelledby="request-heading">
         <p class="receipt-eyebrow">One final step</p>
