@@ -194,13 +194,14 @@ body:has(dialog[open]) { overflow: hidden; }
 .tour-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .tour::before { content: ''; position: absolute; inset: 0; background: #0008; }
 .tour-content { position: static; z-index: 1; padding: 50px 16px; }
-#tour-open { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 20px; background: #141414; color: white; text-decoration: none; }
+#tour-open { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 22px; border: 1px solid white; border-radius: 24px; background: white; color: #171714; font-weight: 700; box-shadow: 0 2px 12px #0004; }
 #tour-open::after { content: ''; position: absolute; inset: 0; cursor: pointer; }
 .tour-content > p { letter-spacing: .15em; }
 .tour-content h2 { margin: 16px 0 24px; }
 #tour-viewer { width: 100%; height: 100dvh; max-width: 100%; max-height: 100dvh; margin: 0; background: #111; color: white; }
 #tour-video { display: block; width: 100%; height: calc(100dvh - 155px); object-fit: contain; }
-.tour-choices { display: flex; gap: 8px; justify-content: center; margin: 8px 0; }
+#tour-close { position: absolute; top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); z-index: 2; width: 48px; height: 48px; padding: 0; border-radius: 50%; background: white; color: #171714; font-size: 32px; line-height: 1; }
+.tour-choices { display: flex; gap: 8px; justify-content: center; margin: 40px 0 8px; }
 .tour-choices button[aria-pressed="true"] { background: #d4af67; color: #111; }
 
 .room-photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 0; }
