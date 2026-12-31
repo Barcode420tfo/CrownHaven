@@ -166,7 +166,7 @@ if (gallery) {
 const tourViewer = document.querySelector<HTMLDialogElement>('#tour-viewer')
 if (tourViewer) {
   const video = tourViewer.querySelector<HTMLVideoElement>('#tour-video')!
-  const openButton = document.querySelector<HTMLButtonElement>('#tour-open')!
+  const openButton = document.querySelector<HTMLAnchorElement>('#tour-open')!
   const choices = Array.from(tourViewer.querySelectorAll<HTMLButtonElement>('[data-tour]'))
   function selectVideo(button: HTMLButtonElement) {
     video.pause()
@@ -175,7 +175,9 @@ if (tourViewer) {
     choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)))
     void video.play().catch(() => {})
   }
-  openButton.addEventListener('click', () => {
+  openButton.addEventListener('click', event => {
+    if (typeof tourViewer.showModal !== 'function') return
+    event.preventDefault()
     tourViewer.showModal()
     selectVideo(choices[0])
   })

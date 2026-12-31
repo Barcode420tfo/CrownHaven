@@ -222,7 +222,7 @@ export function tourSection() {
   return `<section id="tour" class="tour" aria-labelledby="tour-heading">
     <img class="tour-poster" src="/pictures/DSC_3653.jpg" alt="" loading="lazy">
     <div class="tour-content"><p>TAKE A TOUR</p><h2 id="tour-heading">Take a look inside</h2>
-      <button id="tour-open" type="button">▶ &nbsp; Watch the apartment tour</button></div>
+      <a id="tour-open" href="/pictures/apartment-tour.mp4" aria-haspopup="dialog">▶ &nbsp; Watch the apartment tour</a></div>
   </section>
   <dialog id="tour-viewer" aria-label="Apartment tour">
     <button id="tour-close" type="button">Close ×</button>

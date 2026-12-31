@@ -193,7 +193,9 @@ body:has(dialog[open]) { overflow: hidden; }
 .tour { position: relative; display: grid; place-items: center; min-height: 50vw; background: #211f1b center/cover; color: white; text-align: center; }
 .tour-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .tour::before { content: ''; position: absolute; inset: 0; background: #0008; }
-.tour-content { position: relative; padding: 50px 16px; }
+.tour-content { position: static; z-index: 1; padding: 50px 16px; }
+#tour-open { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 20px; background: #141414; color: white; text-decoration: none; }
+#tour-open::after { content: ''; position: absolute; inset: 0; cursor: pointer; }
 .tour-content > p { letter-spacing: .15em; }
 .tour-content h2 { margin: 16px 0 24px; }
 #tour-viewer { width: 100%; height: 100dvh; max-width: 100%; max-height: 100dvh; margin: 0; background: #111; color: white; }
