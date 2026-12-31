@@ -101,7 +101,6 @@ export function page(content: string) {
 <body>
   <p class="announcement">Ask about discounts for extended stays</p>
   <header class="navigation">
-    <a href="tel:+2349061502639">Call</a>
     <a class="wordmark" href="/" aria-label="Crown Haven Apartment">CROWN HAVEN</a>
     <div class="nav-actions"><a href="/#request">Book</a><button type="button" id="menu-open" aria-haspopup="dialog">Menu</button></div>
   </header>
@@ -219,7 +218,8 @@ export function propertyServices() {
 }
 
 export function tourSection() {
-  return `<section id="tour" class="tour" aria-labelledby="tour-heading">
+  return `<div class="apartment-intro"><h2>OUR APARTMENT</h2></div>
+  <section id="tour" class="tour" aria-labelledby="tour-heading">
     <img class="tour-poster" src="/pictures/DSC_3653.jpg" alt="" loading="lazy">
     <div class="tour-content"><p>TAKE A TOUR</p><h2 id="tour-heading">Take a look inside</h2>
       <button id="tour-open" type="button" aria-haspopup="dialog" aria-controls="tour-viewer"><span aria-hidden="true">▶</span> Play apartment tour</button></div>
